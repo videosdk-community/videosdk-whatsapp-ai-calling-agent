@@ -1,7 +1,8 @@
-import asyncio, os
-from videosdk.agents import Agent, AgentSession, RealTimePipeline, JobContext, RoomOptions, WorkerJob
+import os
+from videosdk.agents import Agent, AgentSession, Pipeline, JobContext, RoomOptions, WorkerJob
 from videosdk.plugins.google import GeminiRealtime, GeminiLiveConfig
-
+import logging
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s", handlers=[logging.StreamHandler()])
 
 class MyVoiceAgent(Agent):
     def __init__(self):
@@ -13,7 +14,7 @@ class MyVoiceAgent(Agent):
 async def start_session(context: JobContext):
     # Initialize Model
     model = GeminiRealtime(
-        model="gemini-2.0-flash-live-001",
+        model="gemini-3.1-flash-live-preview",
         api_key=os.getenv("GOOGLE_API_KEY"), 
         config=GeminiLiveConfig(           
             voice="Leda", # Puck, Charon, Kore, Fenrir, Aoede, Leda, Orus, and Zephyr.
@@ -23,8 +24,8 @@ async def start_session(context: JobContext):
 
 
     # Create pipeline
-    pipeline = RealTimePipeline(
-        model=model
+    pipeline = Pipeline(
+        llm=model
     )
 
     session = AgentSession(
@@ -32,14 +33,7 @@ async def start_session(context: JobContext):
         pipeline=pipeline
     )
 
-    try:
-        await context.connect()
-        await session.start()
-        await asyncio.Event().wait()
-    finally:
-        # Clean up resources when done
-        await session.close()
-        await context.shutdown()
+    await session.start(wait_for_participant=True, run_until_shutdown=True)
 
 def make_context() -> JobContext:
     room_options = RoomOptions(
