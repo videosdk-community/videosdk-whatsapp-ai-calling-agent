@@ -38,7 +38,6 @@ async def start_session(context: JobContext):
 def make_context() -> JobContext:
     room_options = RoomOptions(
         room_id=os.getenv(""),
-        auth_token=os.getenv("VIDEOSDK_AUTH_TOKEN"),
         name="VideoSDK Realtime Agent",
         playground=True
     )

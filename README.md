@@ -85,10 +85,11 @@ deployment:
   entry:
     path: main.py
 secrets:
-  VIDEOSDK_AUTH_TOKEN: "specify-your-videosdk-token"
+  VIDEOSDK_API_KEY: "specify-your-videosdk-token"
+  VIDEOSDK_SECRET_KEY: "specify-your-videosdk-token"
 ```
 
-_Note: After deployment `VIDEOSDK_TOKEN` & `VIDEOSDK_ROOM_ID` are loaded from your environment, Room Id is generated dynamically and will be automatically added to `main.py`_
+_Note: After deployment `VIDEOSDK_API_KEY`, `VIDEOSDK_SECRET_KEY` & `VIDEOSDK_ROOM_ID` are loaded from your environment, Room Id is generated dynamically and will be automatically added to `main.py`_
 
 ### 4. Deploy the AI Agent
 

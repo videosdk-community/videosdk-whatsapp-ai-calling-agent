@@ -1,5 +1,5 @@
 POST https://api.videosdk.live/ai/v1/ai-deployments
-Authorization: {{$dotenv VIDEOSDK_AUTH_TOKEN}}
+Authorization: {{$dotenv VIDEOSDK_TOKEN}}
 Content-Type: application/json
 
 {

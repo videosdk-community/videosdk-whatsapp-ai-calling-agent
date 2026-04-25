@@ -7,6 +7,7 @@ deployment:
 env:
   path: ./.env
 secrets:
-  VIDEOSDK_AUTH_TOKEN: VIDEOSDK_AUTH_TOKEN
+  VIDEOSDK_API_KEY: VIDEOSDK_API_KEY
+  VIDEOSDK_SECRET_KEY: VIDEOSDK_SECRET_KEY
 deploy:
   cloud: true
